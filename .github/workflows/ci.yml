@@ -3,6 +3,10 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        extras: ["dev", "dev,ml"]  # without and with the real analyzer
     services:
       postgres:
         image: postgres:16
@@ -21,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[${{ matrix.extras }}]"
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest

@@ -101,5 +101,8 @@ def test_frame_needs_33_landmarks_and_no_extra_fields():
 def test_factory(monkeypatch):
     assert get_analyzer(1).name == "dummy"
     monkeypatch.setattr(get_settings(), "ANALYZER", "real")
-    with pytest.raises(NotImplementedError):
-        get_analyzer()
+    pytest.importorskip("numpy", reason="needs pip install .[ml]")
+    from app.analyzers.real import model_store
+
+    monkeypatch.setattr(model_store, "_store", model_store.ModelStore())
+    assert get_analyzer().name == "real"

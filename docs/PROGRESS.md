@@ -61,3 +61,7 @@ One entry per finished phase. A new session reads this file and `git log` to res
 ## Phase 9: admin, jobs, demo data, load test
 
 Done: admin API with audit trail, scheduler with four jobs, demo seeder, load test (docs/LOAD_TEST.md, dummy analyzer, 2 cores: p95 8.6 ms round trip, 8995 of 9000 frames answered), Postman export, README. 124 tests pass.
+
+## Phase 10: real analyzer
+
+Done: app/analyzers/real/, model registry rows at start-up, derive_reference_angles.py, replay_landmarks.py, ML tests. 171 passed, 1 skipped (sample files not supplied). Without [ml]: 123 passed, 5 skipped. NOT verified: the trained models (not supplied; loading tested on random-weight stand-ins), angle parity on real sample files, recognition accuracy.

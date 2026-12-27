@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager
 
+from anyio import to_thread
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -13,13 +14,30 @@ from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware
 from app.core.ratelimit import limiter
 from app.core.scheduler import create_scheduler
-from app.db.session import dispose_engine
+from app.db.session import dispose_engine, session_factory
+from app.services import model_registry
 from app.ws import workout
+
+
+async def load_models() -> None:
+    """Load the trained models once and record them in the registry."""
+    from app.analyzers.real import model_store
+
+    async with session_factory() as db:
+        overrides = await model_registry.active_paths(db)
+    store = await to_thread.run_sync(
+        model_store.ModelStore.load, get_settings().MODELS_DIR, overrides
+    )
+    model_store.set_store(store)
+    async with session_factory() as db:
+        await model_registry.register(db, await to_thread.run_sync(store.files))
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Start-up and shutdown work."""
+    if get_settings().ANALYZER == "real":
+        await load_models()
     scheduler = None
     if get_settings().ENV != "test":
         scheduler = create_scheduler()

@@ -31,3 +31,12 @@ One line per choice the specification did not fully cover.
 - Phase 9: model and dataset uploads are limited to 200 MB and stored under new names, never overwriting.
 - Phase 9: the nightly job runs at 21:00 UTC and the weekly report on Monday 08:00 UTC (one time for everyone).
 - Phase 9: the load test creates its accounts directly in the database, because the login rate limits would block it.
+- Phase 10: h5py pinned to 3.14.0, because tensorflow-cpu 2.22.1 requires h5py below 3.15.
+- Phase 10: classifier velocity uses the frame before the window (the notebook computes velocity over the whole video), not a 0 first row as spec 17.3 says; the notebook wins.
+- Phase 10: a frame is usable if at least one full side is visible for each joint kind, so side views work.
+- Phase 10: TRAIN_W/TRAIN_H/TRAIN_FPS are constants in app/analyzers/real/, since nothing outside app/analyzers/ should change.
+- Phase 10: a jumping jack counts when the arms come back down.
+- Phase 10: a live cue during the movement is given only for "too far"; "not far enough" is judged after the rep.
+- Phase 10: with a reliable rule but angles on the correct side, a model-only "incorrect" gives no range message.
+- Phase 10: models are loaded by rebuilding the architecture and `load_weights`, with `load_model` as fallback. Verified on stand-in files only.
+- Phase 10: the active model_versions file (if it loads) replaces the default file at the next start.

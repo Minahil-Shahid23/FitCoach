@@ -7,9 +7,15 @@ from app.analyzers.schemas import FrameResult
 from tests.helpers import exercise_config, frame
 
 
-@pytest.fixture
-def analyzer():
-    return DummyAnalyzer(seed=1)
+@pytest.fixture(params=["dummy", pytest.param("real", marks=pytest.mark.ml)])
+def analyzer(request):
+    if request.param == "dummy":
+        return DummyAnalyzer(seed=1)
+    pytest.importorskip("numpy")
+    from app.analyzers.real.analyzer import RealAnalyzer
+    from app.analyzers.real.model_store import ModelStore
+
+    return RealAnalyzer(ModelStore())  # no models: the rules of the contract still hold
 
 
 def test_result_matches_schema(analyzer):

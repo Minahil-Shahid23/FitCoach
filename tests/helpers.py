@@ -1,7 +1,7 @@
 """Synthetic landmark frames and exercise configs used by several tests."""
 
 from app.analyzers.base import ExerciseConfig
-from app.analyzers.schemas import Cue, FrameIn
+from app.analyzers.schemas import Cue, FrameIn, RepEvent
 from scripts.seed_exercises import EXERCISES, cue_rows
 
 
@@ -40,3 +40,27 @@ def exercise_config(slug: str = "squat") -> ExerciseConfig:
         ml_config=spec["ml_config"],
         cues=cues,
     )
+
+
+def rep_event(number: int, score: float | None = 80, cues: list[Cue] | None = None, **extra):
+    """A rep as the analyzer would report it."""
+    values = {
+        "rep_number": number,
+        "quality_score": score,
+        "is_correct": None,
+        "duration_ms": 3000,
+        "eccentric_ms": 1600,
+        "concentric_ms": 1400,
+        "range_of_motion_deg": 80,
+        "left_right_asymmetry_deg": 4,
+        "angle_trajectory": {"right_knee": [170, 90, 170]},
+        "attention_weights": [0.5, 0.5],
+        "cues": cues or [],
+    }
+    return RepEvent.model_validate(values | extra)
+
+
+KNEE_CUE = Cue(
+    joint="right_knee", phase="bottom", message="Go deeper: bend your right knee more",
+    severity="warning",
+)  # fmt: skip

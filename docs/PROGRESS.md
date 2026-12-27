@@ -29,3 +29,9 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Tests: 44 passed, ruff clean.
 - Check: `pytest tests/analyzers`.
 - Open: `ANALYZER=real` raises a clear error until phase 10. Dummy output is invented data.
+
+## Phase 5: workout sessions
+- Built: session, set, rep, feedback, plan and model-version tables; start/sets/pause/resume/stop, history, summary, notes, delete, rep replay; metric functions.
+- Tests: 58 passed, ruff clean.
+- Check: start a session from `/docs`, stop it, read the summary.
+- Open: achievements and goals in the summary stay empty until phase 7.

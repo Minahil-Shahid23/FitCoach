@@ -12,3 +12,7 @@ One line per choice the specification did not fully cover.
 - `RepEvent.quality_score` and `is_correct` may be null: a real rep with neither a model nor a reference rule is counted but not scored, never given an invented score.
 - Frames and landmarks reject unknown fields and non-finite numbers, so no image data can be sent along.
 - Descriptive cues that are about one side (for example knee valgus) are stored with a side-specific joint; the measurable ones use `knee`/`elbow` with `{side}` in the message.
+- A set's active time (used for calories and active minutes) is the sum of its rep durations, so pauses and rest are excluded.
+- A session finalized after being abandoned ends at its last heartbeat, not when the cleanup ran.
+- Starting a new session is allowed when the old one is only `interrupted`; unresumable ones are finalized at that moment.
+- `workout_sessions` has two extra columns, `latency_p50_ms` and `latency_p95_ms`, so admin stats can report latency.

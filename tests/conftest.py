@@ -124,3 +124,27 @@ def catalog(client):
     from scripts.seed_exercises import seed
 
     run_db(lambda db: seed(db, references={}))
+
+
+def add_reps(session_id: int, set_id: int, scores, cues=None, **extra) -> None:
+    """Save reps the way the WebSocket writer does."""
+    from app.services import sessions as service
+    from tests.helpers import rep_event
+
+    async def work(db):
+        for number, score in enumerate(scores, start=1):
+            rep = rep_event(number, score, cues, **extra)
+            await service.save_rep(db, session_id, set_id, rep, {}, number * 45)
+
+    run_db(work)
+
+
+def start_session(client, who, slug="squat", reps=10) -> dict:
+    """Start a workout and return the response body."""
+    response = client.post(
+        "/api/v1/sessions/start",
+        json={"exercise_slug": slug, "target_reps": reps},
+        headers=who["headers"],
+    )
+    assert response.status_code == 201, response.text
+    return response.json()

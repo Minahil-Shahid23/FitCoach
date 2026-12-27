@@ -11,9 +11,12 @@ from pathlib import Path
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
+from app.db.models.engagement import Achievement
 from app.db.models.exercise import CueDef, ExerciseType
 from app.db.session import dispose_engine, session_factory
+from app.repositories import engagement as engagement_repo
 from app.repositories import exercises as repo
+from app.services.achievements import DEFINITIONS as ACHIEVEMENTS
 
 REFERENCE_FILE = Path(__file__).parent.parent / "app/analyzers/real/reference_angles.json"
 ALL_JOINTS = ["right_knee", "left_knee", "right_hip", "left_hip", "right_elbow", "left_elbow"]
@@ -228,7 +231,7 @@ def build_ml_config(spec: dict, references: dict, models_dir: str) -> dict:
 
 
 async def seed(db: AsyncSession, references: dict | None = None) -> None:
-    """Upsert every exercise and cue."""
+    """Upsert every exercise, cue and achievement."""
     references = load_references() if references is None else references
     for spec in EXERCISES:
         ml = build_ml_config(spec, references, get_settings().MODELS_DIR)
@@ -267,6 +270,11 @@ async def seed(db: AsyncSession, references: dict | None = None) -> None:
             else:
                 for key, value in row.items():
                     setattr(cue, key, value)
+    known = {a.code: a for a in await engagement_repo.achievements(db)}
+    for code, name, description, icon in ACHIEVEMENTS:
+        item = known.get(code) or Achievement(code=code)
+        item.name, item.description, item.icon = name, description, icon
+        db.add(item)
     await db.commit()
 
 

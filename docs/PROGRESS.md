@@ -46,3 +46,8 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Built: summary, trend, common errors, and (P1) personal bests, streak, insights, weekly report.
 - Tests: 85 passed, ruff clean.
 - Check: `GET /api/v1/dashboard/summary` after a few demo runs.
+
+## Phase 7 (P1): engagement
+- Built: goals with live progress, 10 achievements, notifications, CSV export; finalization now evaluates them.
+- Tests: 95 passed, ruff clean.
+- Check: stop a session, then `GET /api/v1/achievements` and `/notifications`.

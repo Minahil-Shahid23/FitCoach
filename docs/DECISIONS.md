@@ -21,3 +21,7 @@ One line per choice the specification did not fully cover.
 - A REST `pause`, `resume`, `sets`, `stop` or `delete` is passed on to the live WebSocket connection.
 - While paused the idle timeout does not apply.
 - Streak and weekly report use the exercise filter; the weekly report ends on `date_to` (default today) and ignores `date_from`.
+- `goals` has an extra `achieved_session_id` column so a session summary can list the goals it completed.
+- Week and month goals count the current calendar week (from Monday) or month in the user's time zone; `none` counts from `start_date`.
+- `consistent_week` means three sessions, each averaging 85 or more, within 7 calendar days. Achievements count only sessions with at least one rep.
+- Achievements are inserted by `scripts/seed_exercises.py`, which must be run in production too.

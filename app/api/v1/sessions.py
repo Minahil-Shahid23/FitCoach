@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Annotated
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Query, Request, Response
 
 from app.api.deps import ERROR_RESPONSES, CurrentUser, DbDep, PageDep
 from app.schemas.common import Message, Page
@@ -19,6 +19,7 @@ from app.schemas.session import (
     StartSessionOut,
     SummaryOut,
 )
+from app.services import dashboard, export
 from app.services import sessions as service
 from app.ws.manager import manager
 
@@ -88,6 +89,23 @@ async def list_sessions(
     conditions = service.filters(tz, date_from, date_to, exercise_slug, status)
     items, total = await service.list_sessions(db, user.id, conditions, page.offset, page.page_size)
     return Page(items=items, page=page.page, page_size=page.page_size, total=total)
+
+
+# Declared before /sessions/{session_id}, which would otherwise claim "export.csv".
+@router.get("/sessions/export.csv", response_class=Response)
+async def export_csv(
+    user: CurrentUser,
+    db: DbDep,
+    date_from: date | None = None,
+    date_to: date | None = None,
+):
+    """One row per rep of completed sessions."""
+    scope = dashboard.Scope.of(user, date_from, date_to)
+    return Response(
+        await export.reps_csv(db, scope),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="fitcoach-reps.csv"'},
+    )
 
 
 @router.get("/sessions/{session_id}", response_model=SessionDetail)

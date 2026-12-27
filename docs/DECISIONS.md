@@ -40,3 +40,4 @@ One line per choice the specification did not fully cover.
 - Phase 10: with a reliable rule but angles on the correct side, a model-only "incorrect" gives no range message.
 - Phase 10: models are loaded by rebuilding the architecture and `load_weights`, with `load_model` as fallback. Verified on stand-in files only.
 - Phase 10: the active model_versions file (if it loads) replaces the default file at the next start.
+- Phase 11: model inference is wrapped in `tf.function` (still `training=False`); eager calls could not serve 10 sessions.

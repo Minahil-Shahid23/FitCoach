@@ -76,11 +76,19 @@ class LoadedModel:
         if model.input_shape[1:] != (30, n_features) or model.output_shape[-1] != classes:
             raise ValueError(f"unexpected model shape {model.input_shape} -> {model.output_shape}")
         attention = next(x for x in model.layers if isinstance(x, AttentionLayer))
-        self._model = Model(model.inputs, [model.outputs[0], attention.output[1]])
+        import tensorflow as tf
+
+        both = Model(model.inputs, [model.outputs[0], attention.output[1]])
+        # Compiled once into a graph: several times faster than calling the model eagerly, and
+        # it does not hold Python's interpreter lock while ten connections are predicting.
+        self._run = tf.function(
+            lambda x: both(x, training=False),
+            input_signature=[tf.TensorSpec((1, 30, n_features), tf.float32)],
+        )
         self.predict(np.zeros((30, n_features)))  # warm-up
 
     def predict(self, window: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        probabilities, alpha = self._model(window[None].astype("float32"), training=False)
+        probabilities, alpha = self._run(window[None].astype("float32"))
         return probabilities.numpy()[0], alpha.numpy()[0]
 
 

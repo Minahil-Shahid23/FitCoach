@@ -65,3 +65,7 @@ Done: admin API with audit trail, scheduler with four jobs, demo seeder, load te
 ## Phase 10: real analyzer
 
 Done: app/analyzers/real/, model registry rows at start-up, derive_reference_angles.py, replay_landmarks.py, ML tests. 171 passed, 1 skipped (sample files not supplied). Without [ml]: 123 passed, 5 skipped. NOT verified: the trained models (not supplied; loading tested on random-weight stand-ins), angle parity on real sample files, recognition accuracy.
+
+## Phase 11: validation
+
+Done: benchmark, 10-session load test with the real analyzer (stand-in weights, 2 cores: p95 59 ms, 8986 of 9000 frames), replay_video.py (not run with MediaPipe), docs/ML_INTEGRATION.md.

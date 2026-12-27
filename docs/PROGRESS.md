@@ -51,3 +51,9 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Built: goals with live progress, 10 achievements, notifications, CSV export; finalization now evaluates them.
 - Tests: 95 passed, ruff clean.
 - Check: stop a session, then `GET /api/v1/achievements` and `/notifications`.
+
+## Phase 8: assistant, ratings, plans, data rights
+- Built: chatbot (mock and HTTP providers, sanitizer), cue ratings, plans, data export, hard-delete routine.
+- Tests: 107 passed, ruff clean.
+- Check: `POST /api/v1/chat`, `GET /api/v1/users/me/export`.
+- Open: the HTTP chat provider has not been run against a real service (no key available).

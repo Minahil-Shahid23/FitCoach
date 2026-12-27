@@ -2,7 +2,7 @@
 
 from datetime import date, datetime
 
-from sqlalchemy import CheckConstraint, ForeignKey, Index, String, UniqueConstraint, text
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, CreatedMixin, IdMixin
@@ -70,3 +70,26 @@ class Notification(IdMixin, CreatedMixin, Base):
     title: Mapped[str] = mapped_column(String(150))
     body: Mapped[str] = mapped_column(String(1000))
     is_read: Mapped[bool] = mapped_column(server_default=text("false"))
+
+
+class ChatMessage(IdMixin, CreatedMixin, Base):
+    __tablename__ = "chat_messages"
+    __table_args__ = (CheckConstraint("role in ('user', 'assistant')", name="role"),)
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[int | None] = mapped_column(
+        ForeignKey("workout_sessions.id", ondelete="SET NULL")
+    )
+    role: Mapped[str] = mapped_column(String(10))
+    content: Mapped[str] = mapped_column(Text)
+
+
+class FeedbackRating(IdMixin, CreatedMixin, Base):
+    """Was a cue helpful?"""
+
+    __tablename__ = "feedback_ratings"
+    __table_args__ = (UniqueConstraint("feedback_id", "user_id"),)
+
+    feedback_id: Mapped[int] = mapped_column(ForeignKey("feedback_events.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    helpful: Mapped[bool]

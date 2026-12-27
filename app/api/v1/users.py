@@ -6,6 +6,7 @@ from app.api.deps import ERROR_RESPONSES, CurrentUser, DbDep
 from app.core.ratelimit import client_ip
 from app.schemas.common import Message
 from app.schemas.user import DeleteMeIn, MeOut, UpdateMeIn
+from app.services import account
 from app.services import users as service
 
 router = APIRouter(prefix="/users", tags=["users"], responses=ERROR_RESPONSES)
@@ -25,3 +26,8 @@ async def update_me(body: UpdateMeIn, user: CurrentUser, db: DbDep):
 async def delete_me(request: Request, body: DeleteMeIn, user: CurrentUser, db: DbDep):
     await service.delete_me(db, user, body.password, client_ip(request))
     return Message(message="Account deleted. Your data is removed after 30 days.")
+
+
+@router.get("/me/export", summary="Download all your data as JSON")
+async def export_me(request: Request, user: CurrentUser, db: DbDep) -> dict:
+    return await account.export(db, user, client_ip(request))

@@ -94,6 +94,7 @@ def make_user(client, email="ali@example.com", name="Ali Khan", role="exerciser"
             "access_token": login.access_token,
             "refresh_token": login.refresh_token,
             "id": login.user.id,
+            "email": email,
             "headers": {"Authorization": f"Bearer {login.access_token}"},
         }
 

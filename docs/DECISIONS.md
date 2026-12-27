@@ -25,3 +25,5 @@ One line per choice the specification did not fully cover.
 - Week and month goals count the current calendar week (from Monday) or month in the user's time zone; `none` counts from `start_date`.
 - `consistent_week` means three sessions, each averaging 85 or more, within 7 calendar days. Achievements count only sessions with at least one rep.
 - Achievements are inserted by `scripts/seed_exercises.py`, which must be run in production too.
+- Chat messages are stored as typed; only the copy sent to a provider (question and history) is sanitized.
+- The data export includes rep trajectories and attention weights, because they are the user's data.

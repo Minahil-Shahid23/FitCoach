@@ -23,3 +23,9 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Tests: 32 passed, ruff clean.
 - Check: `python -m scripts.seed_exercises`, then `GET /api/v1/exercises`.
 - Open: no label logs, so every exercise has `reference = null`; squat, jumping jack, bench press and clean and jerk show as experimental.
+
+## Phase 4: analyzer contract and dummy
+- Built: shared analyzer types, `WorkoutAnalyzer` protocol, `DummyAnalyzer`, factory.
+- Tests: 44 passed, ruff clean.
+- Check: `pytest tests/analyzers`.
+- Open: `ANALYZER=real` raises a clear error until phase 10. Dummy output is invented data.

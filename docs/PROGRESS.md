@@ -12,3 +12,8 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Built: settings, request-id logging, standard error format, async session, Alembic, model mixins, pagination, rate limiter, security headers, CORS.
 - Tests: 12 passed, ruff clean.
 - Check: request an unknown route and look for `X-Request-ID` and the error body.
+
+## Phase 2: auth and users
+- Built: register, login, refresh rotation with reuse detection, logout, forgot/reset, verify email, change password, profile, soft delete, console/SMTP email, audit rows.
+- Tests: 27 passed, ruff clean.
+- Check: register and log in from `/docs`; the reset link is printed in the server log.

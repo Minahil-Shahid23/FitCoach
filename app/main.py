@@ -3,11 +3,15 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.api import system
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
+from app.core.logging import setup_logging
+from app.core.middleware import RequestContextMiddleware
+from app.core.ratelimit import limiter
 from app.db.session import dispose_engine
 
 
@@ -21,6 +25,7 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     """Build a new application. A factory lets tests create apps with different settings."""
     settings = get_settings()
+    setup_logging(settings.ENV, settings.LOG_LEVEL)
     app = FastAPI(
         title="FitCoach API",
         version=__version__,
@@ -29,7 +34,18 @@ def create_app() -> FastAPI:
         redoc_url=None,
         openapi_url="/openapi.json" if settings.DOCS_ENABLED else None,
     )
+    app.state.limiter = limiter
+    limiter.reset()  # a new application starts with empty counters
     install_error_handlers(app)
+    # Middleware added last runs first: request id wraps everything, including CORS.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_methods=["*"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+        expose_headers=["X-Request-ID"],
+    )
+    app.add_middleware(RequestContextMiddleware)
     app.include_router(system.router)
     return app
 

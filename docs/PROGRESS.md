@@ -7,3 +7,8 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Tests: 4 passed, ruff clean.
 - Check: `uvicorn app.main:app` then open `/docs`.
 - Open: Docker Hub is blocked in the build environment, so the image was never built; only `docker compose config` was validated. CI has not run on GitHub. Model files missing (see BLOCKERS).
+
+## Phase 1: core infrastructure
+- Built: settings, request-id logging, standard error format, async session, Alembic, model mixins, pagination, rate limiter, security headers, CORS.
+- Tests: 12 passed, ruff clean.
+- Check: request an unknown route and look for `X-Request-ID` and the error body.

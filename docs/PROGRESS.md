@@ -41,3 +41,8 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Tests: 78 passed, ruff clean. The demo ran 3 reps against a local server.
 - Check: start the server, then `python -m scripts.demo_client --reps 10`.
 - Open: results are the dummy analyzer's. Connections are tracked in memory, so run one server process.
+
+## Phase 7 (P0): dashboard
+- Built: summary, trend, common errors, and (P1) personal bests, streak, insights, weekly report.
+- Tests: 85 passed, ruff clean.
+- Check: `GET /api/v1/dashboard/summary` after a few demo runs.

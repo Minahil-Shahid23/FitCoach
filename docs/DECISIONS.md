@@ -20,3 +20,4 @@ One line per choice the specification did not fully cover.
 - The live-connection registry is in memory, so the API runs as a single worker process.
 - A REST `pause`, `resume`, `sets`, `stop` or `delete` is passed on to the live WebSocket connection.
 - While paused the idle timeout does not apply.
+- Streak and weekly report use the exercise filter; the weekly report ends on `date_to` (default today) and ignores `date_from`.

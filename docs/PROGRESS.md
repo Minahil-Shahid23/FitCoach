@@ -69,3 +69,7 @@ Done: app/analyzers/real/, model registry rows at start-up, derive_reference_ang
 ## Phase 11: validation
 
 Done: benchmark, 10-session load test with the real analyzer (stand-in weights, 2 cores: p95 59 ms, 8986 of 9000 frames), replay_video.py (not run with MediaPipe), docs/ML_INTEGRATION.md.
+
+## Verification
+
+Fresh database: migrations up, down and up again; server and demo client ran. Fixed: settings errors no longer print secret values; README health paths. 181 passed, 1 skipped; coverage 98 % for services and analyzers.

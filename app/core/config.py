@@ -16,7 +16,8 @@ WEAK_SECRET_MARKERS = ("change-me", "dev-only", "secret-secret")
 class Settings(BaseSettings):
     """Typed view of the environment (spec section 4)."""
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    # hide_input_in_errors: a bad setting must not print the secrets into the start-up log.
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     ENV: Literal["dev", "test", "prod"] = "dev"
     DATABASE_URL: str

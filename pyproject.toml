@@ -54,3 +54,8 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["ml: needs the [ml] dependency group (numpy, tensorflow)"]
+
+[tool.coverage.run]
+source = ["app"]
+# SQLAlchemy runs async database code on greenlets, and analyzers run on threads.
+concurrency = ["greenlet", "thread"]

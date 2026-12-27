@@ -85,3 +85,13 @@ def test_production_refuses_weak_secret():
     with pytest.raises(ValidationError):
         Settings(ENV="prod", JWT_SECRET="short", DATABASE_URL="x", BCRYPT_ROUNDS=12)
     Settings(ENV="prod", JWT_SECRET="k" * 40, DATABASE_URL="x", BCRYPT_ROUNDS=12)
+
+
+def test_a_bad_setting_does_not_print_secrets():
+    from pydantic import ValidationError
+
+    from app.core.config import Settings
+
+    with pytest.raises(ValidationError) as caught:
+        Settings(ENV="prod", JWT_SECRET="hunter2", DATABASE_URL="postgresql+asyncpg://u:pw9@h/d")
+    assert "hunter2" not in str(caught.value) and "pw9" not in str(caught.value)

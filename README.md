@@ -42,7 +42,7 @@ python -m scripts.seed_demo        # optional, development only
 uvicorn app.main:app --reload --ws-max-size 65536
 ```
 
-API documentation: <http://localhost:8000/docs>. Health: `/health/live`, `/health/ready`.
+API documentation: <http://localhost:8000/docs>. Health: `/health`, `/ready`, `/version`.
 
 ## Try the live workout
 

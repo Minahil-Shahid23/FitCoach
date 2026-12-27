@@ -27,3 +27,7 @@ One line per choice the specification did not fully cover.
 - Achievements are inserted by `scripts/seed_exercises.py`, which must be run in production too.
 - Chat messages are stored as typed; only the copy sent to a provider (question and history) is sanitized.
 - The data export includes rep trajectories and attention weights, because they are the user's data.
+- Phase 9: added `GET /admin/sessions/{id}` so the required "admin reads another user's data" audit has a concrete route.
+- Phase 9: model and dataset uploads are limited to 200 MB and stored under new names, never overwriting.
+- Phase 9: the nightly job runs at 21:00 UTC and the weekly report on Monday 08:00 UTC (one time for everyone).
+- Phase 9: the load test creates its accounts directly in the database, because the login rate limits would block it.

@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Depends, Request
 
 from app.api.deps import ERROR_RESPONSES, AdminUser, DbDep
-from app.api.v1.admin import exercises
+from app.api.v1.admin import exercises, system
 from app.core.ratelimit import client_ip
 from app.services import audit
 
@@ -27,5 +27,5 @@ router = APIRouter(
     responses=ERROR_RESPONSES,
     dependencies=[Depends(audit_admin_action)],
 )
-for module in (exercises,):
+for module in (exercises, system):
     router.include_router(module.router)

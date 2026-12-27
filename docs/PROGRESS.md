@@ -57,3 +57,7 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Tests: 107 passed, ruff clean.
 - Check: `POST /api/v1/chat`, `GET /api/v1/users/me/export`.
 - Open: the HTTP chat provider has not been run against a real service (no key available).
+
+## Phase 9: admin, jobs, demo data, load test
+
+Done: admin API with audit trail, scheduler with four jobs, demo seeder, load test (docs/LOAD_TEST.md, dummy analyzer, 2 cores: p95 8.6 ms round trip, 8995 of 9000 frames answered), Postman export, README. 124 tests pass.

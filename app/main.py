@@ -12,6 +12,7 @@ from app.core.errors import install_error_handlers
 from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware
 from app.core.ratelimit import limiter
+from app.core.scheduler import create_scheduler
 from app.db.session import dispose_engine
 from app.ws import workout
 
@@ -19,7 +20,13 @@ from app.ws import workout
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Start-up and shutdown work."""
+    scheduler = None
+    if get_settings().ENV != "test":
+        scheduler = create_scheduler()
+        scheduler.start()
     yield
+    if scheduler:
+        scheduler.shutdown(wait=False)
     await dispose_engine()
 
 

@@ -1,0 +1,870 @@
+{
+  "info": {
+    "name": "FitCoach API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "system",
+      "item": [
+        {
+          "name": "Liveness probe (no database)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health",
+            "header": []
+          }
+        },
+        {
+          "name": "Readiness probe (checks the database)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ready",
+            "header": []
+          }
+        },
+        {
+          "name": "App version and active analyzer",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/version",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "Create an account",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Sign in",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Rotate the refresh token",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/refresh",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Revoke a refresh token",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/logout",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Email a password reset link",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Set a new password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/reset-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Confirm an email address",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/verify-email",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Send the link again",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/resend-verification",
+            "header": []
+          }
+        },
+        {
+          "name": "Change your password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/auth/change-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "Your account and profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/users/me",
+            "header": []
+          }
+        },
+        {
+          "name": "Delete your account",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/users/me",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Update your name or profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/users/me",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Download all your data as JSON",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/users/me/export",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "exercises",
+      "item": [
+        {
+          "name": "List active exercises",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/exercises",
+            "header": []
+          }
+        },
+        {
+          "name": "Exercise with its cue library",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/exercises/:slug",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "sessions",
+      "item": [
+        {
+          "name": "Start",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/sessions/start",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Add Set",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/sessions/:session_id/sets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Pause",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/sessions/:session_id/pause",
+            "header": []
+          }
+        },
+        {
+          "name": "Resume",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/sessions/:session_id/resume",
+            "header": []
+          }
+        },
+        {
+          "name": "Stop",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/sessions/:session_id/stop",
+            "header": []
+          }
+        },
+        {
+          "name": "List Sessions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/sessions",
+            "header": []
+          }
+        },
+        {
+          "name": "Export Csv",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/sessions/export.csv",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Session",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/sessions/:session_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Edit Notes",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/sessions/:session_id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Delete Session",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/sessions/:session_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/sessions/:session_id/summary",
+            "header": []
+          }
+        },
+        {
+          "name": "Replay",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/reps/:rep_id/replay",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "item": [
+        {
+          "name": "Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/summary",
+            "header": []
+          }
+        },
+        {
+          "name": "Trend",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/trend",
+            "header": []
+          }
+        },
+        {
+          "name": "Errors",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/errors",
+            "header": []
+          }
+        },
+        {
+          "name": "Personal Bests",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/personal-bests",
+            "header": []
+          }
+        },
+        {
+          "name": "Streak",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/streak",
+            "header": []
+          }
+        },
+        {
+          "name": "Insights",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/insights",
+            "header": []
+          }
+        },
+        {
+          "name": "Weekly Report",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/dashboard/weekly-report",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "engagement",
+      "item": [
+        {
+          "name": "Create Goal",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/goals",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "List Goals",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/goals",
+            "header": []
+          }
+        },
+        {
+          "name": "Update Goal",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/goals/:goal_id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Delete Goal",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/goals/:goal_id",
+            "header": []
+          }
+        },
+        {
+          "name": "List Achievements",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/achievements",
+            "header": []
+          }
+        },
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/notifications",
+            "header": []
+          }
+        },
+        {
+          "name": "Read All",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/notifications/read-all",
+            "header": []
+          }
+        },
+        {
+          "name": "Read One",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/notifications/:notification_id/read",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "assistant",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/chat",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "History",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/chat/history",
+            "header": []
+          }
+        },
+        {
+          "name": "Clear History",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/chat/history",
+            "header": []
+          }
+        },
+        {
+          "name": "Rate Feedback",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/v1/feedback/:feedback_id/rating",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plans",
+      "item": [
+        {
+          "name": "Create Plan",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/plans",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "List Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/plans",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Plan",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/plans/:plan_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Replace Plan",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/v1/plans/:plan_id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Delete Plan",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/plans/:plan_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Start Plan",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/plans/:plan_id/start",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "Create an exercise",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/admin/exercises",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Edit an exercise",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/admin/exercises/:exercise_id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate an exercise",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/admin/exercises/:exercise_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Add a cue",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/admin/exercises/:exercise_id/cues",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Edit a cue",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/admin/cues/:cue_id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Delete a cue",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/admin/cues/:cue_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Search users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/admin/users",
+            "header": []
+          }
+        },
+        {
+          "name": "Change role or status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/v1/admin/users/:user_id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Audit log",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/admin/audit-logs",
+            "header": []
+          }
+        },
+        {
+          "name": "System statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/admin/stats",
+            "header": []
+          }
+        },
+        {
+          "name": "Read any workout",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/admin/sessions/:session_id",
+            "header": []
+          }
+        },
+        {
+          "name": "Model versions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/admin/models",
+            "header": []
+          }
+        },
+        {
+          "name": "Upload a model",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/admin/models",
+            "header": []
+          }
+        },
+        {
+          "name": "Activate",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/admin/models/:model_id/activate",
+            "header": []
+          }
+        },
+        {
+          "name": "Upload data",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/admin/datasets",
+            "header": []
+          }
+        },
+        {
+          "name": "Queue retraining",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/admin/retrain",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

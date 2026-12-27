@@ -162,8 +162,8 @@ class RepRecord(IdMixin, Base):
     concentric_ms: Mapped[int | None]
     range_of_motion_deg: Mapped[float | None]
     left_right_asymmetry_deg: Mapped[float | None]
-    angle_trajectory: Mapped[dict | None] = mapped_column(JSONB, deferred=True)
-    attention_weights: Mapped[list | None] = mapped_column(JSONB, deferred=True)
+    angle_trajectory: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), deferred=True)
+    attention_weights: Mapped[list | None] = mapped_column(JSONB(none_as_null=True), deferred=True)
     recorded_at: Mapped[datetime]
 
     feedback: Mapped[list["FeedbackEvent"]] = relationship(

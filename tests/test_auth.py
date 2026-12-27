@@ -203,3 +203,10 @@ def test_delete_account_needs_password_and_blocks_access(client, user):
     assert client.get(url, headers=user["headers"]).status_code == 401
     assert login(client).status_code == 401
     assert "account_deletion" in audit_actions()
+
+
+def test_demo_domain_is_accepted_and_bad_addresses_are_not(client):
+    body = {"name": "D", "password": "Str0ng-passw0rd"}
+    url = "/api/v1/auth/register"
+    assert client.post(url, json=body | {"email": "demo@fitcoach.test"}).status_code == 201
+    assert client.post(url, json=body | {"email": "not-an-email"}).status_code == 422

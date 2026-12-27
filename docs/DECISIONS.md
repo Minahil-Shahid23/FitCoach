@@ -16,3 +16,7 @@ One line per choice the specification did not fully cover.
 - A session finalized after being abandoned ends at its last heartbeat, not when the cleanup ran.
 - Starting a new session is allowed when the old one is only `interrupted`; unresumable ones are finalized at that moment.
 - `workout_sessions` has two extra columns, `latency_p50_ms` and `latency_p95_ms`, so admin stats can report latency.
+- Email addresses on `.test` domains are accepted outside production, because the spec's demo accounts use them.
+- The live-connection registry is in memory, so the API runs as a single worker process.
+- A REST `pause`, `resume`, `sets`, `stop` or `delete` is passed on to the live WebSocket connection.
+- While paused the idle timeout does not apply.

@@ -13,6 +13,7 @@ from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware
 from app.core.ratelimit import limiter
 from app.db.session import dispose_engine
+from app.ws import workout
 
 
 @asynccontextmanager
@@ -48,6 +49,7 @@ def create_app() -> FastAPI:
     app.add_middleware(RequestContextMiddleware)
     app.include_router(system.router)
     app.include_router(v1.router)
+    app.include_router(workout.router)
     return app
 
 

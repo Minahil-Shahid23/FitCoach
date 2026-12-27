@@ -2,8 +2,10 @@
 
 from typing import Annotated
 
-from pydantic import AfterValidator, EmailStr, Field, StringConstraints
+from email_validator import EmailNotValidError, validate_email
+from pydantic import AfterValidator, Field, StringConstraints
 
+from app.core.config import get_settings
 from app.core.security import password_problem
 from app.schemas.common import StrictModel
 from app.schemas.user import UserOut
@@ -16,7 +18,20 @@ def _strong_enough(value: str) -> str:
     return value
 
 
-Email = Annotated[EmailStr, Field(max_length=254), AfterValidator(str.lower)]
+def valid_email(value: str) -> str:
+    """Syntax check only, lowercased. `.test` addresses work outside production for demo data."""
+    try:
+        result = validate_email(
+            value,
+            check_deliverability=False,
+            test_environment=get_settings().ENV != "prod",
+        )
+    except EmailNotValidError as error:
+        raise ValueError(f"value is not a valid email address: {error}") from error
+    return result.normalized.lower()
+
+
+Email = Annotated[str, Field(max_length=254), AfterValidator(valid_email)]
 NewPassword = Annotated[str, Field(max_length=128), AfterValidator(_strong_enough)]
 Secret = Annotated[str, Field(min_length=1, max_length=200)]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]

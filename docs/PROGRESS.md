@@ -35,3 +35,9 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Tests: 58 passed, ruff clean.
 - Check: start a session from `/docs`, stop it, read the summary.
 - Open: achievements and goals in the summary stay empty until phase 7.
+
+## Phase 6: live WebSocket
+- Built: `/ws/workout` (auth, resume, pause, back-pressure, FPS cap, heartbeat, idle timeout, single connection, ordered writer, latency log), demo client with a synthetic squatting figure.
+- Tests: 78 passed, ruff clean. The demo ran 3 reps against a local server.
+- Check: start the server, then `python -m scripts.demo_client --reps 10`.
+- Open: results are the dummy analyzer's. Connections are tracked in memory, so run one server process.

@@ -116,3 +116,11 @@ def other_user(client):
 def admin(client):
     """A signed-in administrator."""
     return make_user(client, "admin@example.com", "Admin", "admin")
+
+
+@pytest.fixture
+def catalog(client):
+    """Seed the ten exercises."""
+    from scripts.seed_exercises import seed
+
+    run_db(lambda db: seed(db, references={}))

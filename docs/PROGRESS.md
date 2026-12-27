@@ -17,3 +17,9 @@ One entry per finished phase. A new session reads this file and `git log` to res
 - Built: register, login, refresh rotation with reuse detection, logout, forgot/reset, verify email, change password, profile, soft delete, console/SMTP email, audit rows.
 - Tests: 27 passed, ruff clean.
 - Check: register and log in from `/docs`; the reset link is printed in the server log.
+
+## Phase 3: exercise catalog
+- Built: exercise and cue models, idempotent seed (10 exercises, 60 cues), list/detail, admin CRUD with audit.
+- Tests: 32 passed, ruff clean.
+- Check: `python -m scripts.seed_exercises`, then `GET /api/v1/exercises`.
+- Open: no label logs, so every exercise has `reference = null`; squat, jumping jack, bench press and clean and jerk show as experimental.

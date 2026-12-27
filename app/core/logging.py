@@ -52,3 +52,5 @@ def setup_logging(env: str, level: str) -> None:
     handler._fitcoach = True
     root.addHandler(handler)
     root.setLevel(level.upper())
+    # httpx logs full URLs of outgoing calls at INFO, which is noise and may include keys.
+    logging.getLogger("httpx").setLevel(logging.WARNING)

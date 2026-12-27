@@ -2,8 +2,8 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import auth, users
+from app.api.v1 import admin, auth, exercises, users
 
 router = APIRouter(prefix="/api/v1")
-for module in (auth, users):
+for module in (auth, users, exercises, admin):
     router.include_router(module.router)

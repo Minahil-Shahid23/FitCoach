@@ -1,0 +1,9 @@
+# Progress
+
+One entry per finished phase. A new session reads this file and `git log` to resume.
+
+## Phase 0: repository bootstrap
+- Built: packaging with `[ml]` group, ruff, pytest, Dockerfile, compose, CI, `.env.example`, health routes, ML manifest.
+- Tests: 4 passed, ruff clean.
+- Check: `uvicorn app.main:app` then open `/docs`.
+- Open: Docker Hub is blocked in the build environment, so the image was never built; only `docker compose config` was validated. CI has not run on GitHub. Model files missing (see BLOCKERS).

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+build/
+datasets_store/
+models_store/uploads/
+models_store/*.task

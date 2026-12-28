@@ -29,7 +29,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0", "pytest-cov==7.1.0", "ruff==0.17.8"]
 # Only needed for ANALYZER=real (spec phase 10). Kept out of the core so phases 0-9 stay light.
-ml = ["numpy==2.4.6", "tensorflow-cpu==2.22.1", "keras==3.16.0", "h5py==3.14.0", "pandas==3.1.2"]
+ml = ["numpy==2.4.6", "tensorflow-cpu==2.22.1", "keras==3.16.0", "h5py==3.14.0", "pandas==3.1.2", "scipy==1.17.1"]
 # Only needed for scripts/replay_video.py.
 video = ["mediapipe==1.5.0", "opencv-python-headless==5.1.0.95"]
 
@@ -42,7 +42,7 @@ app = ["**/*.json"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["ml_assets", "tests/reference_impl.py"]
+extend-exclude = ["aiml", "ml_assets", "tests/reference_impl.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]

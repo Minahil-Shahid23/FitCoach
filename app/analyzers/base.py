@@ -22,7 +22,7 @@ class ExerciseConfig(BaseModel):
 class WorkoutAnalyzer(Protocol):
     """Stateful, one instance per WebSocket connection."""
 
-    name: str  # 'dummy' or 'real'
+    name: str  # 'dummy', 'real' or 'aiml'
 
     def start(self, config: ExerciseConfig, starting_rep_count: int = 0) -> None:
         """Begin a set. starting_rep_count lets numbering continue after a reconnect."""

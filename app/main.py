@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.analyzers.aiml import load_engine
 from app.api import system, v1
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
@@ -38,6 +39,8 @@ async def lifespan(app: FastAPI):
     """Start-up and shutdown work."""
     if get_settings().ANALYZER == "real":
         await load_models()
+    elif get_settings().ANALYZER == "aiml":
+        await to_thread.run_sync(load_engine, get_settings().AIML_DIR)
     scheduler = None
     if get_settings().ENV != "test":
         scheduler = create_scheduler()

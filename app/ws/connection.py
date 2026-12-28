@@ -70,6 +70,7 @@ class Connection:
         self.no_person = 0
         self.mismatches = 0
         self.mismatch_sent = False
+        self.last_frame_index = 0
 
     # --- outside control ----------------------------------------------------
 
@@ -310,12 +311,21 @@ class Connection:
                 if not self.paused:
                     await self._on_frame(item)
             elif kind == "reload":
+                await self._finish_set()
                 await self.saves.join()
                 await self._load_set(resumed=False)
             else:
                 await self._on_control(item)
 
+    async def _finish_set(self) -> None:
+        """Save repetitions an analyzer was still holding when the set ends."""
+        finish = getattr(self.analyzer, "finish", None)
+        if finish:
+            for rep in await anyio.to_thread.run_sync(finish):
+                self.saves.put_nowait((self.set_id, rep, self.last_frame_index))
+
     async def _on_frame(self, frame: FrameIn) -> None:
+        self.last_frame_index = frame.frame_index
         result: FrameResult = await anyio.to_thread.run_sync(self.analyzer.process_frame, frame)
         self.latencies.append(result.processing_ms)
         if result.rep_event:
@@ -351,12 +361,14 @@ class Connection:
                     self.paused = False
                     await self.send(m.StateMsg(status="active"))
                 elif message.type == "next_set":
+                    await self._finish_set()
                     await self.saves.join()
                     await session_service.add_set(
                         db, *ids, message.exercise_slug, message.target_reps
                     )
                     await self._load_set(resumed=False)
                 elif message.type == "stop":
+                    await self._finish_set()
                     await self.saves.join()
                     summary = await session_service.stop(db, *ids)
                     data = SummaryOut.model_validate(summary).model_dump(mode="json")

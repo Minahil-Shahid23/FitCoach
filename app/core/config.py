@@ -25,7 +25,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_MINUTES: int = 15
     REFRESH_TOKEN_DAYS: int = 14
     CORS_ORIGINS: str = "http://localhost:3000"
-    ANALYZER: Literal["dummy", "real"] = "dummy"
+    ANALYZER: Literal["dummy", "real", "aiml"] = "dummy"
+    AIML_DIR: str = "./aiml"
     MODELS_DIR: str = "./models_store"
     DATASETS_DIR: str = "./datasets_store"
     CORRECT_SCORE_THRESHOLD: float = 70

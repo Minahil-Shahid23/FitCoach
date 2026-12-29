@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: fitcoach-web
+    ports:
+      - "3000:3000"
+    volumes:
+      # live-edit: your code on Windows is mirrored into the container
+      - .:/app
+      # keep the container's own node_modules and .next (don't use Windows ones)
+      - /app/node_modules
+      - /app/.next
+    environment:
+      # needed on Windows so file changes trigger hot reload
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000

@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
+/* the `dark:` variant follows the toggle button, not the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- FitCoach design tokens (light) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-from: #fbf3e3;
+  --bg-to: #e9f0dd;
+  --card: #fdf8ee;
+  --inset: #f3eadb;
+  --ink: #14231b;
+  --muted: #7d8378;
+  --brand: #1d6e4f;
+  --brand-deep: #155a40;
+  --mint: #cfe8da;
+  --mint-ink: #24533f;
+  --peach: #fde2c6;
+  --accent: #ec8a4b;
+  --dark: #141414;
+  --line: rgba(20, 35, 27, 0.1);
+  --cam-from: #2f6b55;
+  --cam-to: #17382b;
+  --field: rgba(255, 255, 255, 0.7);
+  color-scheme: light;
+}
+
+/* ---------- dark theme (toggle button) ---------- */
+[data-theme="dark"] {
+  --bg-from: #101b15;
+  --bg-to: #0b130f;
+  --card: #17241d;
+  --inset: #1f2f26;
+  --ink: #eef3ec;
+  --muted: #9aa797;
+  --brand: #35a679;
+  --brand-deep: #2c8e66;
+  --mint: #1d3a2d;
+  --mint-ink: #bfe6d1;
+  --peach: #3b2a1c;
+  --accent: #f29a5f;
+  --dark: #060b08;
+  --line: rgba(238, 243, 236, 0.12);
+  --cam-from: #245444;
+  --cam-to: #0f241b;
+  --field: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --color-peach: var(--peach);
+  --color-accent: var(--accent);
+  --color-dark: var(--dark);
+  --color-line: var(--line);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100vh;
+  width: 100%;
+}
+
+html {
+  background-color: var(--bg-to);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(160deg, var(--bg-from) 0%, var(--bg-to) 100%) fixed;
+  color: var(--ink);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+.soft-shadow {
+  box-shadow: 0 10px 40px rgba(70, 60, 20, 0.08);
+}
+
+.cam-surface {
+  background: radial-gradient(120% 90% at 50% 0%, var(--cam-from) 0%, var(--cam-to) 70%);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+/* ---------- smoke page transition ---------- */
+.smoke-veil { position: fixed; inset: 0; z-index: 100; overflow: hidden; --puff: 220, 234, 226; }
+[data-theme="dark"] .smoke-veil { --puff: 13, 24, 18; }
+.smoke-veil::before { content: ""; position: absolute; inset: 0; background: rgb(var(--puff)); opacity: 0; }
+.smoke-veil span { position: absolute; width: 80vmax; height: 80vmax; opacity: 0; background-size: 100% 100%; }
+.smoke-in::before { animation: veil 0.7s ease-in forwards; }
+.smoke-in span { animation: puff-in 0.6s ease-out forwards; }
+.smoke-out::before { animation: veil 0.8s ease-out reverse both; }
+.smoke-out span { animation: puff-out 0.85s ease-in both; }
+@keyframes veil { from { opacity: 0; } to { opacity: 0.95; } }
+@keyframes puff-in { from { opacity: 0; transform: translateY(40%) scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes puff-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-35%) scale(1.5) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) { .smoke-veil span { display: none; } }
+
+/* login: no extra space below, so it fits on one screen */
+div:has(> .full-screen) { padding-bottom: 0; min-height: 0; }
+
+/* ---------- landing scroll effects ---------- */
+.reveal { opacity: 0; transform: translateY(50px) scale(0.96); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal.shown { opacity: 1; transform: none; }
+.marquee { animation: marquee 22s linear infinite; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .marquee { animation: none; } }
+
+/* ---------- landing garden ---------- */
+.grow { stroke-dasharray: 1; animation: grow 1s ease-out both; }
+.bloom { animation: bloom 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.sway { transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite alternate; }
+.fall { opacity: 0.6; animation: fall linear infinite; }
+@keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bloom { from { transform: scale(0) rotate(-70deg); } to { transform: none; } }
+@keyframes sway { from { rotate: -4deg; } to { rotate: 4deg; } }
+@keyframes fall { to { transform: translate(90px, 110vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .grow, .bloom, .sway { animation: none; } .fall { display: none; } }
+
+/* ---------- leafy kinetic title ---------- */
+.letter { animation: letter-in 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; transition: translate 0.2s, rotate 0.2s, scale 0.2s; }
+.sway { animation: sway 5s ease-in-out infinite alternate; }
+@keyframes letter-in { from { opacity: 0; transform: translateY(60px) rotate(20deg); } }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { .letter, .sway { animation: none; } }
+
+.ripple { animation: ripple 1.6s ease-out forwards; }
+@keyframes ripple { to { transform: scale(14); opacity: 0; } }
+
+/* ---------- wipe: soft edge sweeps left to right ---------- */
+.wipe { -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 260% 100%; mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 260% 100%; transform: translateX(-24px); }
+.wipe-in { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; transition: -webkit-mask-position 1.3s ease, mask-position 1.3s ease, transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .wipe { -webkit-mask: none; mask: none; transform: none; } }
+
+
+/* ---------- intro film ---------- */
+.film-pop { animation: film-pop 0.6s ease-out both; }
+@keyframes film-pop { from { opacity: 0; transform: scale(0.85); } }
+@media (prefers-reduced-motion: reduce) { .film-pop { animation: none; } }
+.film-track { animation: film-track 1.6s ease-out both; }
+@keyframes film-track { from { letter-spacing: 0; opacity: 0; } to { letter-spacing: 0.45em; opacity: 1; } }
+.film-row { animation: film-row 0.5s ease-out both; }
+@keyframes film-row { from { opacity: 0; translate: 0 6cqw; } }
+
+body { isolation: isolate; }
